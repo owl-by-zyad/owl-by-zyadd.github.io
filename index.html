@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dvJpneSKlbw7lr8h8z1VmGKFyIXvuMg2ai3FbKLeTB8='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OWL</title>
+<meta name="claude:search" content="OWL: بوابة عربية بتصميم غامق لمواقع وأدوات مجانية في التعليم والبرمجة والتصميم والمكتب والكتب. فيها بحث وأقسام ومفضلة.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a1315;--card:#111f22;--card2:#16282c;--fg:#eaf5f3;--mute:#93adb0;--acc:#4cc7bd;--gold:#f2b54a;--line:#213539;--on:#06201e;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 420px at 50% -80px,rgba(76,199,189,.18),transparent 70%),var(--bg);color:var(--fg);font-family:Cairo,Tahoma,sans-serif;font-size:15px;line-height:1.7;min-height:100vh}
+main{max-width:1080px;margin:auto;padding:20px 16px 32px}
+[hidden]{display:none!important}
+
+.hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding:28px 0 36px}
+h1{font-size:clamp(2.6rem,8vw,3.8rem);font-weight:800;letter-spacing:.08em;line-height:1.2;margin:10px 0 4px;background:linear-gradient(120deg,#fff 20%,var(--acc));-webkit-background-clip:text;background-clip:text;color:transparent}
+p{margin:4px 0;color:var(--mute)}
+.hero p{max-width:540px;font-size:1.05rem}
+
+h2{font-size:1.3rem;font-weight:800;margin:0;display:flex;align-items:center;gap:10px}
+h2::before{content:"";width:4px;height:1.1em;border-radius:4px;background:var(--acc)}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+
+button,input{font:inherit;color:var(--fg)}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 16px;transition:border-color .2s,background-color .2s,transform .2s}
+button:hover{border-color:var(--acc)}
+button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--on);font-weight:800}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input{width:100%;padding:13px 18px;background:var(--card);border:1px solid var(--line);border-radius:14px;transition:border-color .2s,box-shadow .2s}
+input:focus{outline:0;border-color:var(--acc);box-shadow:0 0 0 4px rgba(76,199,189,.18)}
+
+#p{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-top:12px}
+#p button{border-radius:16px;padding:14px 16px;text-align:right;font-weight:800;background:linear-gradient(160deg,var(--card2),var(--card))}
+#p button:hover{transform:translateY(-3px)}
+#p button[aria-pressed="true"]{background:var(--acc)}
+#p small{font-weight:400}
+#p button[aria-pressed="true"] small{color:var(--on)}
+
+.helper{margin:28px 0;padding:22px;border:1px solid rgba(76,199,189,.35);border-radius:20px;background:linear-gradient(135deg,rgba(76,199,189,.12),var(--card) 60%)}
+#af{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+#aq{flex:1;min-width:200px;width:auto;background:var(--bg)}
+#ago{background:var(--acc);border-color:var(--acc);color:var(--on);font-weight:800;border-radius:14px;padding:10px 26px}
+#ago:hover{filter:brightness(1.1)}
+#ago:disabled{opacity:.6;cursor:wait}
+#am:empty{display:none}
+#al{padding:0;margin:8px 0 0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+#al li{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+
+.bar{position:sticky;top:0;z-index:2;margin:0 -16px;padding:12px 16px;background:rgba(10,19,21,.9);backdrop-filter:blur(10px)}
+nav{display:flex;gap:8px;overflow-x:auto;padding:10px 2px 2px;scrollbar-width:thin}
+nav button{white-space:nowrap}
+
+#g{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:12px}
+article{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;gap:10px;align-items:flex-start;transition:transform .2s,border-color .2s,box-shadow .2s}
+article:hover{transform:translateY(-4px);border-color:var(--acc);box-shadow:0 12px 28px rgba(0,0,0,.35)}
+article div{flex:1;min-width:0}
+a{color:var(--fg);font-weight:800;text-decoration:none;font-size:1.05rem}
+a:hover{color:var(--acc)}
+article a::after{content:"";position:absolute;inset:0;border-radius:18px}
+small{display:block;color:var(--mute)}
+.s{position:relative;z-index:1;width:38px;height:38px;padding:0;flex:none;font-size:1.15rem;line-height:1;background:var(--bg)}
+.s[aria-pressed="true"]{background:rgba(242,181,74,.15);border-color:var(--gold);color:var(--gold)}
+#e{text-align:center;padding:40px 16px;border:1px dashed var(--line);border-radius:18px;margin-top:12px}
+
+#owl{border:0;background:none;padding:0;border-radius:24px;line-height:0;filter:drop-shadow(0 10px 24px rgba(76,199,189,.3))}
+#owl .eye{transform-box:fill-box;transform-origin:center;animation:blink 4s infinite}
+#owl .pu{animation:look 7s ease-in-out infinite}
+#owl svg{animation:tilt 9s ease-in-out infinite}
+#owl.wink .r{animation:wink .7s}
+#owl.wink svg{animation:hop .7s}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+@keyframes look{0%,20%,100%{transform:translateX(0)}30%,45%{transform:translateX(-9px)}60%,75%{transform:translateX(9px)}85%{transform:translateX(0)}}
+@keyframes tilt{0%,70%,100%{transform:rotate(0)}76%,86%{transform:rotate(-9deg)}}
+@keyframes wink{30%,70%{transform:scaleY(.08)}}
+@keyframes hop{40%{transform:translateY(-8px) rotate(8deg)}}
+footer{text-align:center;margin-top:48px;padding-top:20px;border-top:1px solid var(--line);color:var(--mute);font-size:.9rem}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}#owl *{animation:none!important}}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.top b{font-size:1.2rem;letter-spacing:.1em}
+.top span{display:flex;gap:18px}.top a{font-size:.95rem;font-weight:600;color:var(--mute)}
+.stats{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap;justify-content:center}
+.stats div{min-width:105px;padding:10px 16px;background:var(--card);border:1px solid var(--line);border-radius:16px;color:var(--mute);font-size:.85rem}
+.stats b{display:block;font-size:1.5rem;color:var(--acc);line-height:1.4}
+.av{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:12px;background:rgba(76,199,189,.14);color:var(--acc);font-weight:800;font-size:1.25rem}
+article .tag{display:inline-block;margin-top:10px;padding:0 10px;border:1px solid var(--line);border-radius:999px;font-size:.75rem}
+#n{margin-top:12px;font-size:.9rem}
+section,#g,#packs{scroll-margin-top:150px}
+article a,#al a{unicode-bidi:plaintext;overflow-wrap:anywhere}
+#privacy{margin-top:40px;padding:16px 20px;background:var(--card);border:1px solid var(--line);border-radius:16px}
+summary{cursor:pointer;font-weight:800}h3{font-size:1rem;margin:16px 0 0;color:var(--acc)}
+#gate{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:16px;overflow:auto;background:var(--bg)}
+#lf{width:100%;max-width:380px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px}
+#ln{margin:14px 0 10px;background:var(--bg)}#lb{width:100%;background:var(--acc);color:var(--on);font-weight:800}
+#quote{margin:0 0 32px;padding:22px;text-align:center;background:var(--card);border:1px solid var(--line);border-inline-start:4px solid var(--gold);border-radius:18px}
+#quote blockquote{margin:8px 0;font-size:1.25rem;font-weight:600}
+</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20200%20200%22%20width%3D%22512%22%20height%3D%22512%22%3E%3Crect%20width%3D%22200%22%20height%3D%22200%22%20rx%3D%2244%22%20fill%3D%22%23162629%22/%3E%0A%3Cpath%20d%3D%22M40%2038%20L78%2058%20Q100%2048%20122%2058%20L160%2038%20L156%20112%20Q154%20160%20100%20178%20Q46%20160%2044%20112%20Z%22%20fill%3D%22%234cc7bd%22/%3E%0A%3Ccircle%20cx%3D%2274%22%20cy%3D%2296%22%20r%3D%2229%22%20fill%3D%22%23e4f1ef%22/%3E%3Ccircle%20cx%3D%22126%22%20cy%3D%2296%22%20r%3D%2229%22%20fill%3D%22%23e4f1ef%22/%3E%0A%3Ccircle%20cx%3D%2276%22%20cy%3D%2297%22%20r%3D%2213%22%20fill%3D%22%2306201e%22/%3E%3Ccircle%20cx%3D%22124%22%20cy%3D%2297%22%20r%3D%2213%22%20fill%3D%22%2306201e%22/%3E%0A%3Ccircle%20cx%3D%2281%22%20cy%3D%2292%22%20r%3D%224%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%22129%22%20cy%3D%2292%22%20r%3D%224%22%20fill%3D%22%23fff%22/%3E%0A%3Cpath%20d%3D%22M100%20112%20L112%20128%20L100%20146%20L88%20128%20Z%22%20fill%3D%22%23f2b54a%22/%3E%3C/svg%3E">
+</head>
+<body>
+<div id="gate" hidden><form id="lf"><h2>أهلًا بيك في OWL</h2><p>اكتب اسمك الأول أو اسم مستعار عشان تدخل.</p>
+<input id="ln" aria-label="الاسم" placeholder="اسمك" required maxlength="40" autocomplete="nickname">
+<button id="lb">دخول</button><p id="lm" role="status"></p>
+<p><small>الاسم ووقت الدخول بيتبعتوا لصاحب الموقع ويتحفظوا في Google Sheets. ماتكتبش رقم تليفون أو بيانات خاصة.</small></p></form></div>
+<main dir="rtl" lang="ar">
+<div class="top"><b dir="ltr">OWL</b><span><a href="#packs">الباقات</a><a href="#helper">المساعد</a><a href="#g">المواقع</a></span></div>
+<header class="hero"><button id="owl" type="button" aria-label="البومة تغمز"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="96" height="96" aria-hidden="true"><rect width="200" height="200" rx="44" fill="#162629"/>
+<path d="M40 38 L78 58 Q100 48 122 58 L160 38 L156 112 Q154 160 100 178 Q46 160 44 112 Z" fill="#4cc7bd"/>
+<g class="eye l"><circle cx="74" cy="96" r="29" fill="#e4f1ef"/><g class="pu"><circle cx="76" cy="97" r="13" fill="#06201e"/><circle cx="81" cy="92" r="4" fill="#fff"/></g></g><g class="eye r"><circle cx="126" cy="96" r="29" fill="#e4f1ef"/><g class="pu"><circle cx="124" cy="97" r="13" fill="#06201e"/><circle cx="129" cy="92" r="4" fill="#fff"/></g></g><path d="M100 112 L112 128 L100 146 L88 128 Z" fill="#f2b54a"/></svg></button><h1>OWL</h1><p>مواقع وأدوات مجانية في مكان واحد. منصات المدرسين ممكن تكون باشتراك. اضغط النجمة عشان تحفظ الموقع في المفضلة.</p><div class="stats"><div><b id="s1"></b>موقع وأداة</div><div><b id="s2"></b>أقسام</div><div><b id="s3"></b>باقات</div></div></header>
+<figure id="quote"><small>اقتباس اليوم</small><blockquote id="qx"></blockquote><figcaption><small id="qs"></small></figcaption></figure>
+
+<div class="head" id="packs"><h2>باقات تساعدك تختار</h2><button id="h" aria-controls="box" aria-expanded="true">إخفاء الباقات</button></div>
+<div id="box"><p>إنت عايز تعمل إيه؟ اختار باقة وهتظهر لك المواقع المناسبة.</p>
+<div id="p"></div>
+</div>
+
+<section class="helper" id="helper"><h2>مساعد الاختيار</h2><p>اكتب إنت عايز تعمل إيه، وأنا أرشحلك المناسب.</p>
+<form id="af"><input id="aq" placeholder="مثلًا: عايز أصمم لوجو" aria-label="إنت عايز تعمل إيه" required maxlength="300">
+<button id="ago">رشّحلي</button></form>
+<p id="am" role="status"></p><ul id="al"></ul></section>
+
+<div class="bar"><input id="q" type="search" placeholder="ابحث: ترجمة، PDF، برمجة..." aria-label="بحث">
+<nav id="t"></nav></div>
+<p id="n" role="status"></p><div id="g"></div><p id="e" hidden></p>
+<details id="privacy"><summary>سياسة الخصوصية</summary>
+<p>آخر تحديث: 28 ديسمبر 2026</p>
+<h3>البيانات اللي بتتحفظ</h3><p>عشان تدخل بنطلب اسمك الأول أو اسم مستعار. الاسم ووقت الدخول بيتحفظوا في Google Sheets خاص بصاحب الموقع، وتقدر تطلب منه مسحهم. الموقع مابيطلبش بريدك أو رقمك. الاسم كمان بيتحفظ في متصفحك عشان ماتكتبوش كل مرة. المفضلة واختيار إظهار أو إخفاء الباقات بيتحفظوا في متصفحك على جهازك. تقدر تمسحهم في أي وقت بمسح بيانات الموقع من المتصفح.</p>
+<h3>التتبع</h3><p>كود الموقع مفيهوش إعلانات ولا أدوات تحليل، ومابيستخدمش ملفات تعريف الارتباط (Cookies).</p>
+<h3>مساعد الاختيار</h3><p>على النسخة المنشورة خارج Claude، الترشيح بيتم على جهازك وطلبك مابيتبعتش لحد. ولو فتحت الموقع كصفحة داخل Claude، ممكن طلبك يتبعت لـ Claude عشان يرشّحلك. ماتكتبش فيه بيانات شخصية.</p>
+<h3>خدمات خارجية</h3><p>الخطوط بتتحمّل من Google Fonts، والاستضافة (زي GitHub Pages) ممكن تسجّل عنوان IP ومعلومات تقنية عن الزيارة حسب سياستها.</p>
+<h3>الروابط</h3><p>المواقع اللي بنرشحها مستقلة عن OWL، ولكل موقع سياسة خصوصية خاصة بيه. راجعها قبل ما تسجّل أو تدفع.</p>
+</details>
+<footer dir="ltr">powered by zyad abdu ismail</footer>
+</main>
+<script>
+const B=[{"c": "تعليم", "n": "أكاديمية خان", "u": "https://ar.khanacademy.org", "d": "دروس رياضيات وعلوم بالعربي"}, {"c": "تعليم", "n": "إدراك", "u": "https://www.edraak.org", "d": "دورات عربية أونلاين"}, {"c": "تعليم", "n": "بنك المعرفة المصري", "u": "https://www.ekb.eg", "d": "مصادر علمية للمصريين"}, {"c": "تعليم", "n": "ويكيبيديا", "u": "https://ar.wikipedia.org", "d": "موسوعة حرة"}, {"c": "تعليم", "n": "جيوجبرا", "u": "https://www.geogebra.org", "d": "رسم هندسي ورياضي"}, {"c": "برمجة", "n": "freeCodeCamp", "u": "https://www.freecodecamp.org", "d": "تعلم البرمجة بالتطبيق"}, {"c": "برمجة", "n": "CS50", "u": "https://cs50.harvard.edu/x", "d": "مقدمة علوم الحاسب من هارفارد"}, {"c": "برمجة", "n": "Scratch", "u": "https://scratch.mit.edu", "d": "برمجة للأطفال"}, {"c": "برمجة", "n": "Code.org", "u": "https://code.org", "d": "أساسيات البرمجة"}, {"c": "تصميم ومونتاج", "n": "GIMP", "u": "https://www.gimp.org", "d": "تعديل الصور (برنامج)"}, {"c": "تصميم ومونتاج", "n": "Inkscape", "u": "https://inkscape.org", "d": "رسم فيكتور ولوجوهات"}, {"c": "تصميم ومونتاج", "n": "Krita", "u": "https://krita.org", "d": "رسم رقمي"}, {"c": "تصميم ومونتاج", "n": "Blender", "u": "https://www.blender.org", "d": "ثلاثي الأبعاد ومونتاج"}, {"c": "تصميم ومونتاج", "n": "Audacity", "u": "https://www.audacityteam.org", "d": "تعديل الصوت"}, {"c": "تصميم ومونتاج", "n": "Google Fonts", "u": "https://fonts.google.com", "d": "خطوط عربية وإنجليزية"}, {"c": "تصميم ومونتاج", "n": "Openverse", "u": "https://openverse.org", "d": "صور وأصوات برخص مفتوحة"}, {"c": "شغل ومكتب", "n": "LibreOffice", "u": "https://ar.libreoffice.org", "d": "بديل مجاني لبرامج الأوفيس"}, {"c": "شغل ومكتب", "n": "PDF24", "u": "https://tools.pdf24.org", "d": "دمج وتحويل وضغط PDF"}, {"c": "شغل ومكتب", "n": "draw.io", "u": "https://app.diagrams.net", "d": "رسم المخططات"}, {"c": "شغل ومكتب", "n": "Europass", "u": "https://europass.europa.eu", "d": "عمل سيرة ذاتية"}, {"c": "أدوات", "n": "ترجمة جوجل", "u": "https://translate.google.com", "d": "ترجمة النصوص"}, {"c": "أدوات", "n": "Squoosh", "u": "https://squoosh.app", "d": "ضغط الصور"}, {"c": "أدوات", "n": "PairDrop", "u": "https://pairdrop.net", "d": "نقل ملفات بين الأجهزة"}, {"c": "أدوات", "n": "7-Zip", "u": "https://www.7-zip.org", "d": "فك وضغط الملفات"}, {"c": "أدوات", "n": "VLC", "u": "https://www.videolan.org", "d": "تشغيل أي فيديو"}, {"c": "أدوات", "n": "KeePass", "u": "https://keepass.info", "d": "حفظ كلمات السر"}, {"c": "أدوات", "n": "Firefox", "u": "https://www.mozilla.org/firefox", "d": "متصفح"}, {"c": "أدوات", "n": "OpenStreetMap", "u": "https://www.openstreetmap.org", "d": "خرائط"}, {"c": "كتب وثقافة", "n": "أرشيف الإنترنت", "u": "https://archive.org", "d": "كتب وفيديوهات ونسخ مواقع"}, {"c": "كتب وثقافة", "n": "مشروع جوتنبرج", "u": "https://www.gutenberg.org", "d": "كتب ملكية عامة"}, {"c": "كتب وثقافة", "n": "LibriVox", "u": "https://librivox.org", "d": "كتب مسموعة"}, {"c": "كتب وثقافة", "n": "Google Arts & Culture", "u": "https://artsandculture.google.com", "d": "جولات في المتاحف"}, {"c": "كتب وثقافة", "n": "NASA", "u": "https://www.nasa.gov", "d": "أخبار وصور الفضاء"}, {"c": "ترفيه", "n": "يوتيوب", "u": "https://www.youtube.com", "d": "فيديوهات وشروحات"}, {"c": "ترفيه", "n": "Lichess", "u": "https://lichess.org", "d": "شطرنج أونلاين"}, {"c": "ثانوية عامة", "n": "المكتبة الرقمية للوزارة", "u": "https://ellibrary.moe.gov.eg", "d": "محتوى تعليمي من وزارة التربية والتعليم"},{"c": "ثانوية عامة", "n": "حصص مصر", "u": "https://www.hesas.eg", "d": "دروس إلكترونية للمنهج المصري"},{"c": "ثانوية عامة", "n": "بوابة المناهج", "u": "https://lms.ekb.eg", "d": "مناهج على بنك المعرفة"},{"c": "ثانوية عامة", "n": "قناة مدرستنا", "u": "https://www.youtube.com/c/EgyptianEducational", "d": "شرح بالفيديو من القناة التعليمية"},{"c": "ثانوية عامة", "n": "موقع وزارة التربية والتعليم", "u": "https://moe.gov.eg", "d": "أخبار ونماذج استرشادية"}, {"c": "ثانوية عامة", "n": "بسطتهالك", "u": "https://bassthalk.com", "d": "منصة ثانوية · قد تكون مدفوعة"},{"c": "ثانوية عامة", "n": "خالد صقر", "u": "https://khaled-sakr.com", "d": "منصة مدرس · قد تكون مدفوعة"},{"c": "ثانوية عامة", "n": "عبد الجواد", "u": "https://abdelgawad-ac.com", "d": "رياضيات ثانوي · قد تكون مدفوعة"},{"c": "ثانوية عامة", "n": "More English - مي مجدي", "u": "https://more-english.net", "d": "إنجليزي · قد تكون مدفوعة"}, {"c": "ثانوية عامة", "n": "انجلشاوي", "u": "https://www.mrenglishawy.com/ar", "d": "إنجليزي · قد تكون مدفوعة"},{"c": "ثانوية عامة", "n": "حسام موافي", "u": "https://hussammwafy.com", "d": "رياضيات · قد تكون مدفوعة"},{"c": "ثانوية عامة", "n": "الشربيني أكاديمي", "u": "https://sherbeniacademy.com", "d": "عمر الشربيني · قد تكون مدفوعة"},{"c": "ثانوية عامة", "n": "جوزيف عادل", "u": "https://drjosephadel.com", "d": "منصة مدرس · قد تكون مدفوعة"}];let S=B,cat="الكل",fav=[];
+const P={
+"طالب ثانوي":["المنهج المصري",["انجلشاوي","حسام موافي","الشربيني أكاديمي","جوزيف عادل","بسطتهالك","خالد صقر","عبد الجواد","More English - مي مجدي","المكتبة الرقمية للوزارة", "حصص مصر", "بوابة المناهج", "قناة مدرستنا", "موقع وزارة التربية والتعليم", "بنك المعرفة المصري"]],
+"الطالب":["مذاكرة وبحث",["أكاديمية خان","بنك المعرفة المصري","ويكيبيديا","جيوجبرا","إدراك","PDF24"]],
+"المبرمج المبتدئ":["تتعلم من الصفر",["CS50","freeCodeCamp","Code.org","Scratch"]],
+"المصمم":["صور ولوجو وفيديو",["GIMP","Inkscape","Krita","Blender","Audacity","Google Fonts","Openverse"]],
+"الموظف":["ملفات وشغل يومي",["LibreOffice","PDF24","draw.io","ترجمة جوجل","7-Zip"]],
+"الباحث عن شغل":["سيرة ذاتية ومهارات",["Europass","إدراك","LibreOffice","PDF24"]],
+"القارئ":["كتب وثقافة",["مشروع جوتنبرج","LibriVox","أرشيف الإنترنت","Google Arts & Culture","ويكيبيديا"]]
+};
+try{fav=JSON.parse(localStorage.getItem("fav"))||[]}catch(e){}
+const $=i=>document.getElementById(i);
+function el(t,x){const n=document.createElement(t);if(x)n.textContent=x;return n}
+function draw(){
+ $("t").replaceChildren(...["الكل","المفضلة",...new Set(S.map(s=>s.c))].map(c=>{const b=el("button",c);b.setAttribute("aria-pressed",c===cat);b.onclick=()=>{cat=c;draw()};return b}));
+ $("p").replaceChildren(...Object.entries(P).map(([k,[h,l]])=>{const b=el("button",k);b.append(el("small",h+" · "+l.length+" مواقع"));b.setAttribute("aria-pressed",k===cat);b.onclick=()=>{cat=k===cat?"الكل":k;$("q").value="";draw()};return b}));
+ const q=$("q").value.trim().toLowerCase();
+ const list=S.filter(s=>(cat==="الكل"||(P[cat]?P[cat][1].includes(s.n):cat==="المفضلة"?fav.includes(s.u):s.c===cat))&&(s.n+" "+s.d+" "+s.c).toLowerCase().includes(q));
+ $("g").replaceChildren(...list.map(s=>{const c=el("article"),d=el("div"),a=el("a",s.n),on=fav.includes(s.u),b=el("button",on?"★":"☆");
+  if(/^https:\/\//.test(s.u))a.href=s.u;a.target="_blank";a.rel="noopener noreferrer";d.append(a,el("small",s.d));const t=el("small",s.c),av=el("span",s.n[0]);t.className="tag";av.className="av";av.setAttribute("aria-hidden","true");d.append(t);
+  b.className="s";b.setAttribute("aria-label","مفضلة "+s.n);b.setAttribute("aria-pressed",on);
+  b.onclick=()=>{fav=on?fav.filter(u=>u!==s.u):[...fav,s.u];try{localStorage.setItem("fav",JSON.stringify(fav))}catch(e){}draw()};
+  c.append(av,d,b);
+  return c}));
+ $("n").textContent="عدد النتائج: "+list.length;
+ $("e").hidden=list.length>0;$("e").textContent=cat==="المفضلة"&&!q?"لسه مفيش مفضلة. اضغط ☆ جنب أي موقع.":"مفيش نتائج. جرّب كلمة تانية أو اختار «الكل».";
+}
+function show(v){$("box").hidden=!v;$("h").textContent=v?"إخفاء الباقات":"إظهار الباقات";$("h").setAttribute("aria-expanded",v)}
+$("h").onclick=()=>{const v=$("box").hidden;show(v);try{localStorage.setItem("packs",v?"1":"0")}catch(e){}};
+try{show(localStorage.getItem("packs")!=="0")}catch(e){}
+$("s1").textContent=S.length;$("s2").textContent=new Set(S.map(s=>s.c)).size;$("s3").textContent=Object.keys(P).length;
+$("q").oninput=draw;draw();
+const owl=document.getElementById("owl");
+owl.onclick=()=>{owl.classList.remove("wink");void owl.offsetWidth;owl.classList.add("wink");setTimeout(()=>owl.classList.remove("wink"),700)};
+const K=[[/ثانوي|منهج|مدرس|معلم|حصص|كورس/,["المكتبة الرقمية للوزارة","حصص مصر","قناة مدرستنا","بوابة المناهج"]],[/صور|لوجو|شعار|تصميم|رسم/,["GIMP","Inkscape","Krita"]],[/فيديو|مونتاج/,["Blender","VLC"]],[/صوت|بودكاست/,["Audacity"]],
+[/برمج|كود|مواقع|تطبيق/,["freeCodeCamp","CS50","Code.org"]],[/طفل|أطفال|اطفال/,["Scratch","Code.org"]],[/pdf|بي دي اف/i,["PDF24"]],
+[/سيرة|cv|وظيف|شغل/i,["Europass","LibreOffice"]],[/ترجم|انجليزي|إنجليزي|لغة/,["ترجمة جوجل"]],[/رياض|هندسة|جبر|مذاكر|دراس/,["أكاديمية خان","جيوجبرا","بنك المعرفة المصري"]],
+[/بحث|معلوم/,["ويكيبيديا","بنك المعرفة المصري"]],[/دورة|دورات|كورس/,["إدراك","أكاديمية خان"]],[/كتاب|كتب|رواي|قراء|اقرا|أقرأ/,["مشروع جوتنبرج","أرشيف الإنترنت","LibriVox"]],
+[/ملف|نقل|ابعت/,["PairDrop","7-Zip"]],[/باسورد|كلمة.*(سر|مرور)/,["KeePass"]],[/خريط|طريق|مكان/,["OpenStreetMap"]],[/وورد|اكسل|إكسل|عرض تقديمي|مكتب/,["LibreOffice"]],[/شطرنج|لعب/,["Lichess"]],[/مخطط|فلو/,["draw.io"]],[/فضاء|فلك/,["NASA"]]];
+let ai=null;(async()=>{ai=await window.claude?.use("sample")})();
+function local(q){const n=K.filter(([r])=>r.test(q)).flatMap(x=>x[1]);return [...new Set(n)].slice(0,4)}
+function result(names,text){const found=names.map(n=>S.find(s=>s.n===n)).filter(Boolean);
+ $("am").textContent=found.length?text:"ملقتش ترشيح مناسب. جرّب توصف طلبك بشكل تاني، مثلًا: ترجمة، صور، برمجة.";
+ $("al").replaceChildren(...found.map(s=>{const li=el("li"),a=el("a",s.n);if(/^https:\/\//.test(s.u))a.href=s.u;a.target="_blank";a.rel="noopener noreferrer";li.append(a,el("small",s.d));return li}))}
+$("af").onsubmit=async e=>{e.preventDefault();const q=$("aq").value.trim();if(!q)return;
+ if(ai){$("ago").disabled=true;$("am").textContent="بفكر...";$("al").replaceChildren();
+  try{const r=await ai.json("أنت مساعد في موقع OWL. رشّح حتى 4 مواقع من القائمة فقط تناسب طلب المستخدم. أعد JSON فقط بالشكل {\"reply\":\"جملة قصيرة بالعامية المصرية\",\"names\":[\"الاسم كما في القائمة\"]}. لو لا يوجد مناسب أعد names فارغة.\nالقائمة:\n"+S.map(s=>s.n+" - "+s.d).join("\n")+"\nطلب المستخدم: "+q);
+   result(Array.isArray(r?.names)?r.names:[],String(r?.reply||"دي ترشيحاتي:"));return}
+  catch(x){}finally{$("ago").disabled=false}}
+ result(local(q),"دي ترشيحاتي:")};
+try{localStorage.removeItem("used")}catch(e){}
+const Q=[
+["الكتاب هو الجليس الذي لا يطريك، والصديق الذي لا يغريك.","الحيوان · الجاحظ"],
+["أعزُّ مكانٍ في الدُّنى سرجُ سابحٍ، وخيرُ جليسٍ في الزمانِ كتابُ.","ديوان المتنبي"],
+["الظلم مؤذن بخراب العمران.","مقدمة ابن خلدون"],
+["العلم بلا عمل جنون، والعمل بغير علم لا يكون.","أيها الولد · الغزالي"],
+["على قدرِ أهلِ العزمِ تأتي العزائمُ، وتأتي على قدرِ الكرامِ المكارمُ.","ديوان المتنبي"],
+["إذا غامرتَ في شرفٍ مرومِ، فلا تقنعْ بما دونَ النجومِ.","ديوان المتنبي"],
+["ستبدي لك الأيامُ ما كنتَ جاهلًا، ويأتيك بالأخبارِ من لم تزوّدِ.","معلقة طرفة بن العبد"],
+["وما نيلُ المطالبِ بالتمني، ولكن تُؤخذُ الدنيا غِلابا.","الشوقيات · أحمد شوقي"]];
+const now=new Date(),day=Math.floor((now-now.getTimezoneOffset()*6e4)/864e5),[qx,qs]=Q[day%Q.length];
+$("qx").textContent=qx;$("qs").textContent=qs;
+const URL_LOG="https://script.google.com/macros/s/AKfycbz_Yz1jt6NhxjnmF2t6W0_jetmXbZ_MGdYhUgZV4CACOinEVN1p_-ip3RVoRL3p9RF5/exec";
+function lock(v){$("gate").hidden=!v;document.querySelector("main").inert=v}
+let who="";try{who=localStorage.getItem("name")||""}catch(e){}
+lock(!who);
+$("lf").onsubmit=async e=>{e.preventDefault();const n=$("ln").value.trim();if(!n)return;
+ $("lb").disabled=true;$("lm").textContent="لحظة...";
+ try{await fetch(URL_LOG,{method:"POST",mode:"no-cors",body:n});try{localStorage.setItem("name",n)}catch(x){}lock(false)}
+ catch(x){$("lm").textContent="التسجيل ماتمش. اتأكد من النت وجرّب تاني."}
+ $("lb").disabled=false};
+</script>
+</body>
+</html>
